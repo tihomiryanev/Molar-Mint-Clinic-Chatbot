@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molar &amp; Mint Dental, Sofia</title>
+<meta name="description" content="Concept website for a fictional dental clinic in Sofia, with a built-in FAQ assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --spruce:#0F3B36;
+    --spruce-2:#1D5A52;
+    --mint:#BFE8D6;
+    --mint-soft:#E4F5EC;
+    --enamel:#F7FAF8;
+    --ink:#1C2422;
+    --muted:#4F5F5B;
+    --sun:#F4C542;
+    --sun-deep:#E0AE1F;
+    --line:#CFE0D8;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--enamel)}
+  img,svg{display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--sun-deep);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+
+  /* Nav */
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--spruce);letter-spacing:-.01em}
+  .brand svg{width:34px;height:34px}
+  .nav-links{display:flex;gap:1.75rem;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.95rem}
+  .nav-links a:hover{color:var(--spruce)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:700 1rem/1 var(--body);border:0;cursor:pointer;border-radius:999px;padding:.95rem 1.5rem;text-decoration:none;transition:background-color .15s}
+  .btn-sun{background:var(--sun);color:var(--spruce)}
+  .btn-sun:hover{background:var(--sun-deep)}
+  .btn-ghost{background:transparent;color:var(--spruce);box-shadow:inset 0 0 0 2px var(--spruce)}
+  .btn-ghost:hover{background:var(--mint-soft)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;padding:3rem 0 5rem}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.035em;color:var(--spruce);max-width:12ch}
+  .hero p.lede{margin-top:1.5rem;font-size:1.2rem;color:var(--muted);max-width:46ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+  .today{margin-top:2.25rem;display:flex;align-items:center;gap:.65rem;font-weight:700;color:var(--spruce)}
+  .dot{width:10px;height:10px;border-radius:50%;background:#2DB37A;box-shadow:0 0 0 4px rgba(45,179,122,.18)}
+  .dot.closed{background:#C2504A;box-shadow:0 0 0 4px rgba(194,80,74,.16)}
+
+  /* Chat */
+  .chat{background:var(--spruce);border-radius:28px;padding:1.25rem;color:var(--enamel);display:flex;flex-direction:column;height:560px;position:relative}
+  .chat-head{display:flex;align-items:center;gap:.8rem;padding:.35rem .4rem 1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--mint);display:grid;place-items:center;flex:none}
+  .avatar svg{width:24px;height:24px}
+  .chat-head strong{font-family:var(--display);font-size:1.1rem;font-weight:600;display:block;line-height:1.2}
+  .chat-head span{font-size:.85rem;color:var(--mint)}
+  .log{flex:1;overflow-y:auto;padding:1rem .25rem;display:flex;flex-direction:column;gap:.6rem;scrollbar-width:thin}
+  .msg{max-width:85%;padding:.7rem 1rem;border-radius:18px;font-size:.98rem;line-height:1.45;animation:pop .2s ease-out}
+  .msg.bot{background:var(--spruce-2);border-bottom-left-radius:6px;align-self:flex-start}
+  .msg.user{background:var(--mint);color:var(--spruce);border-bottom-right-radius:6px;align-self:flex-end;font-weight:700}
+  .msg ul{margin:.4rem 0 0 1.1rem}
+  .msg .msg-action{display:block;margin-top:.6rem;background:var(--sun);color:var(--spruce);border:0;border-radius:999px;padding:.45rem .9rem;font:700 .9rem var(--body);cursor:pointer}
+  .typing{display:inline-flex;gap:4px;padding:.9rem 1rem}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--mint);opacity:.5;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{50%{opacity:1}}
+  @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:.25rem 0 .8rem}
+  .chip{background:transparent;color:var(--mint);border:1.5px solid rgba(191,232,214,.5);border-radius:999px;padding:.4rem .85rem;font:700 .88rem var(--body);cursor:pointer}
+  .chip:hover{background:rgba(191,232,214,.12);border-color:var(--mint)}
+  .ask{display:flex;gap:.5rem;background:var(--enamel);border-radius:999px;padding:.35rem}
+  .ask input{flex:1;border:0;background:transparent;font:1rem var(--body);padding:.5rem .9rem;color:var(--ink);min-width:0}
+  .ask input:focus{outline:none}
+  .ask:focus-within{box-shadow:0 0 0 3px var(--sun)}
+  .ask button{border:0;border-radius:999px;background:var(--spruce);color:var(--enamel);font:700 .95rem var(--body);padding:.6rem 1.1rem;cursor:pointer}
+
+  /* Sections */
+  section{padding:5rem 0}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:2.5rem}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.6vw,3rem);line-height:1.02;letter-spacing:-.03em;color:var(--spruce)}
+  .sec-head p{color:var(--muted);max-width:44ch}
+
+  /* Prices */
+  .prices{background:var(--mint-soft)}
+  .price-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:4rem}
+  .price-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:.75rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+  .price-list .name{font-weight:700}
+  .price-list .name small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+  .price-list .leader{border-bottom:2px dotted #9DBDB1;transform:translateY(-.3rem)}
+  .price-list .cost{font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--spruce);white-space:nowrap}
+  .price-note{margin-top:1.75rem;color:var(--muted);font-size:.95rem}
+
+  /* First visit steps (a real sequence) */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;counter-reset:step}
+  .steps li{counter-increment:step;border-top:3px solid var(--spruce);padding-top:1.25rem}
+  .steps li::before{content:counter(step);font-family:var(--display);font-weight:800;font-size:3.5rem;line-height:1;color:var(--mint);-webkit-text-stroke:2px var(--spruce);display:block;margin-bottom:.75rem}
+  .steps h3{font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--spruce);margin-bottom:.35rem}
+  .steps p{color:var(--muted)}
+
+  /* Team */
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .person{display:flex;gap:1.25rem;align-items:flex-start;padding:1.75rem;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+  .mono{width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--spruce);background:var(--mint)}
+  .person:nth-child(2) .mono{background:var(--sun)}
+  .person h3{font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--spruce)}
+  .person .role{font-weight:700;color:var(--spruce-2);font-size:.95rem}
+  .person p{color:var(--muted);margin-top:.5rem}
+
+  /* Visit + booking */
+  .visit{background:var(--spruce);color:var(--enamel)}
+  .visit h2{color:var(--enamel)}
+  .visit-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
+  .visit-info p{color:var(--mint);margin-top:1rem;max-width:40ch}
+  .hours{margin-top:2rem;width:100%;max-width:360px;border-collapse:collapse}
+  .hours td{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .hours td:last-child{text-align:right;font-weight:700}
+  .hours tr.is-today td{color:var(--sun)}
+  .contact{margin-top:2rem;line-height:1.9}
+  .contact strong{color:var(--sun)}
+  form.book{background:var(--enamel);color:var(--ink);border-radius:28px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem}
+  form.book h3{grid-column:1/-1;font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--spruce);letter-spacing:-.02em}
+  .field{display:flex;flex-direction:column;gap:.35rem}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:700;font-size:.92rem;color:var(--spruce)}
+  .field input,.field select,.field textarea{font:1rem var(--body);padding:.75rem .9rem;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .field textarea{min-height:90px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--spruce);box-shadow:0 0 0 3px var(--mint)}
+  .field .err{color:#B3413B;font-size:.85rem;min-height:1em}
+  .field.invalid input,.field.invalid select{border-color:#B3413B}
+  form.book .btn{grid-column:1/-1;justify-self:start}
+  .confirm{grid-column:1/-1;padding:1rem 1.1rem;border-radius:14px;background:var(--mint-soft);color:var(--spruce);display:none}
+  .confirm.show{display:block}
+
+  footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .hero,.visit-grid,.sec-head,.team{grid-template-columns:1fr}
+    .hero{gap:2.5rem;padding-top:1.5rem}
+    .chat{height:520px}
+    .price-list{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr;gap:2rem}
+  }
+  @media (max-width:560px){
+    form.book{grid-template-columns:1fr;padding:1.5rem}
+    .person{flex-direction:column}
+    section{padding:3.5rem 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="Molar &amp; Mint home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#BFE8D6"/><path d="M13 12c2.5-1.6 4.7-.6 7 .4 2.3-1 4.5-2 7-.4 2.8 1.8 2.6 6 1.4 9.3-.9 2.6-1.4 5.6-2 8.1-.4 1.6-2.3 1.7-2.8.1L22 24c-.5-1.7-3.5-1.7-4 0l-1.6 5.5c-.5 1.6-2.4 1.5-2.8-.1-.6-2.5-1.1-5.5-2-8.1C10.4 18 10.2 13.8 13 12z" fill="#0F3B36"/></svg>
+    Molar &amp; Mint
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#first-visit">First visit</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#visit">Visit us</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-sun" href="#visit" data-book>Book a visit</a>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>A calm dental clinic in the middle of Sofia.</h1>
+      <p class="lede">Check-ups, cleanings, fillings and whitening, in English, Bulgarian or German. Ask our assistant anything, or book a visit in under a minute.</p>
+      <div class="hero-actions">
+        <a class="btn btn-sun" href="#visit" data-book>Book a visit</a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
+      </div>
+      <p class="today" id="today"><span class="dot" aria-hidden="true"></span><span></span></p>
+    </div>
+
+    <div class="chat" aria-label="Clinic assistant chat">
+      <div class="chat-head">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M13 12c2.5-1.6 4.7-.6 7 .4 2.3-1 4.5-2 7-.4 2.8 1.8 2.6 6 1.4 9.3-.9 2.6-1.4 5.6-2 8.1-.4 1.6-2.3 1.7-2.8.1L22 24c-.5-1.7-3.5-1.7-4 0l-1.6 5.5c-.5 1.6-2.4 1.5-2.8-.1-.6-2.5-1.1-5.5-2-8.1C10.4 18 10.2 13.8 13 12z" fill="#0F3B36"/></svg>
+        </div>
+        <div>
+          <strong>Mila, clinic assistant</strong>
+          <span>Automated, replies instantly</span>
+        </div>
+      </div>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="ask" id="ask" autocomplete="off">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
+        <input id="q" type="text" placeholder="Ask about prices, hours, parking…" maxlength="200">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="prices" id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Prices, up front.</h2>
+        <p>What most visits cost. You get a written plan with the exact price before any treatment starts.</p>
+      </div>
+      <ul class="price-list">
+        <li><span class="name">Check-up &amp; X-ray<small>30 min</small></span><span class="leader"></span><span class="cost">€35</span></li>
+        <li><span class="name">Cleaning &amp; polish<small>45 min</small></span><span class="leader"></span><span class="cost">€55</span></li>
+        <li><span class="name">Filling<small>30–60 min</small></span><span class="leader"></span><span class="cost">from €60</span></li>
+        <li><span class="name">Root canal<small>1–2 visits</small></span><span class="leader"></span><span class="cost">from €180</span></li>
+        <li><span class="name">In-clinic whitening<small>90 min</small></span><span class="leader"></span><span class="cost">€220</span></li>
+        <li><span class="name">Kids' check-up<small>Ages 3–14, 20 min</small></span><span class="leader"></span><span class="cost">€25</span></li>
+        <li><span class="name">Emergency visit<small>Same day, weekdays</small></span><span class="leader"></span><span class="cost">€45</span></li>
+        <li><span class="name">Night guard<small>2 visits</small></span><span class="leader"></span><span class="cost">€140</span></li>
+      </ul>
+      <p class="price-note">Pay by card or cash. Treatments over €300 can be split into monthly payments.</p>
+    </div>
+  </section>
+
+  <section id="first-visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How your first visit goes.</h2>
+        <p>No surprises. Nervous patients get a longer slot. Just mention it when you book.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Book online or call</h3><p>Pick a day that suits you. We call back within one working day to confirm a time.</p></li>
+        <li><h3>Check-up and X-ray</h3><p>A 30-minute exam with a digital X-ray. We show you everything on screen and explain it.</p></li>
+        <li><h3>Your plan, in writing</h3><p>If you need treatment, you leave with a plan, the price and the number of visits. You decide when to start.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="team" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Two dentists, one chair at a time.</h2>
+        <p>Small on purpose, so you see the same dentist every visit.</p>
+      </div>
+      <div class="team">
+        <article class="person">
+          <div class="mono" aria-hidden="true">EP</div>
+          <div>
+            <h3>Dr. Elena Petrova</h3>
+            <p class="role">General dentistry and kids</p>
+            <p>Check-ups, fillings and cleanings for the whole family. Speaks Bulgarian, English and German.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="mono" aria-hidden="true">MG</div>
+          <div>
+            <h3>Dr. Martin Georgiev</h3>
+            <p class="role">Root canals and emergencies</p>
+            <p>Handles toothaches, root canals and same-day emergency visits. Speaks Bulgarian and English.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-info">
+        <h2>Visit us.</h2>
+        <p>18 Oborishte St, Sofia. Five minutes' walk from Vasil Levski Stadium metro, with blue-zone street parking outside.</p>
+        <table class="hours" aria-label="Opening hours">
+          <tbody id="hours">
+            <tr data-day="1"><td>Monday</td><td>8:00–20:00</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>8:00–20:00</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>8:00–20:00</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>8:00–20:00</td></tr>
+            <tr data-day="5"><td>Friday</td><td>8:00–20:00</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>9:00–14:00</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <p class="contact">Phone: <strong>+359 2 000 0000</strong><br>Email: <strong>hello@molarandmint.example</strong></p>
+      </div>
+
+      <form class="book" id="book" novalidate>
+        <h3>Book a visit</h3>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+359…">
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="treatment">Treatment</label>
+          <select id="treatment" name="treatment" required>
+            <option value="">Choose one</option>
+            <option>Check-up &amp; X-ray</option>
+            <option>Cleaning &amp; polish</option>
+            <option>Filling</option>
+            <option>Root canal</option>
+            <option>In-clinic whitening</option>
+            <option>Kids' check-up</option>
+            <option>Emergency visit</option>
+            <option>Night guard</option>
+            <option>Not sure yet</option>
+          </select>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="day">Preferred day</label>
+          <input id="day" name="day" type="date" required>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field full">
+          <label for="note">Anything we should know? (optional)</label>
+          <textarea id="note" name="note" placeholder="E.g. I get nervous at the dentist"></textarea>
+        </div>
+        <button class="btn btn-sun" type="submit">Request appointment</button>
+        <div class="confirm" id="confirm" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Molar &amp; Mint is a fictional clinic. Concept website by Tihomir Yanev.</span>
+    <span>Design and code: HTML, CSS, JavaScript.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Opening hours ---------- */
+  const HOURS = {0:null,1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[9,14]};
+  const now = new Date();
+  const d = now.getDay();
+  const todayRow = document.querySelector(`#hours tr[data-day="${d}"]`);
+  if (todayRow) todayRow.classList.add('is-today');
+  const todayEl = document.getElementById('today');
+  const h = HOURS[d];
+  const hr = now.getHours() + now.getMinutes()/60;
+  let txt, open = false;
+  if (!h) txt = 'Closed today. Open Monday from 8:00';
+  else if (hr < h[0]) txt = `Opens today at ${h[0]}:00`;
+  else if (hr < h[1]) { txt = `Open now until ${h[1]}:00`; open = true; }
+  else txt = d === 6 ? 'Closed now. Open Monday from 8:00' : `Closed now. Open tomorrow from ${HOURS[(d+1)%7] ? HOURS[(d+1)%7][0] : 8}:00`;
+  todayEl.querySelector('span:last-child').textContent = txt;
+  if (!open) todayEl.querySelector('.dot').classList.add('closed');
+
+  /* ---------- Booking form ---------- */
+  const form = document.getElementById('book');
+  const dayInput = document.getElementById('day');
+  const tomorrow = new Date(Date.now() + 864e5);
+  dayInput.min = tomorrow.toISOString().slice(0,10);
+  const confirmBox = document.getElementById('confirm');
+
+  function openBooking(treatment){
+    if (treatment) document.getElementById('treatment').value = treatment;
+    document.getElementById('visit').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+    setTimeout(() => document.getElementById('name').focus({preventScroll:true}), reduce ? 0 : 500);
+  }
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openBooking(); }));
+
+  function setErr(id, msg){
+    const f = document.getElementById(id).closest('.field');
+    f.classList.toggle('invalid', !!msg);
+    f.querySelector('.err').textContent = msg || '';
+    return !msg;
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    let ok = true;
+    ok = setErr('name', v('name').length < 2 ? 'Enter your name.' : '') && ok;
+    ok = setErr('phone', !/^\+?[\d\s()-]{7,}$/.test(v('phone')) ? 'Enter a phone number we can call.' : '') && ok;
+    ok = setErr('treatment', !v('treatment') ? 'Choose a treatment, or "Not sure yet".' : '') && ok;
+    let dayMsg = '';
+    if (!v('day')) dayMsg = 'Pick a day.';
+    else {
+      const picked = new Date(v('day') + 'T12:00');
+      if (picked.getDay() === 0) dayMsg = "We're closed on Sundays. Pick another day.";
+      else if (v('day') < dayInput.min) dayMsg = 'Pick a day from tomorrow onwards.';
+    }
+    ok = setErr('day', dayMsg) && ok;
+    if (!ok) { form.querySelector('.invalid input, .invalid select').focus(); return; }
+    const when = new Date(v('day') + 'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    confirmBox.textContent = `Thanks, ${v('name').split(' ')[0]}. On a live site, the clinic would now call you to confirm a ${v('treatment').toLowerCase()} on ${when}. This is a concept site, so no request was sent.`;
+    confirmBox.classList.add('show');
+  });
+
+  /* ---------- Chat assistant ---------- */
+  const log = document.getElementById('log');
+  const chipsEl = document.getElementById('chips');
+  const askForm = document.getElementById('ask');
+  const q = document.getElementById('q');
+
+  const INTENTS = [
+    { id:'prices', keys:['price','cost','how much','expensive','cheap','fee','euro','€','pay for'],
+      answer:'Here are our most common prices:<ul><li>Check-up &amp; X-ray: €35</li><li>Cleaning &amp; polish: €55</li><li>Filling: from €60</li><li>Root canal: from €180</li><li>Whitening: €220</li></ul>You always get the exact price in writing before treatment.',
+      action:{label:'See all prices', go:'#prices'} },
+    { id:'hours', keys:['hour','open','close','closing','time','when','sunday','saturday','weekend'],
+      answer:'We\'re open Monday to Friday 8:00–20:00 and Saturday 9:00–14:00. Closed on Sundays.' },
+    { id:'location', keys:['where','address','location','find you','metro','map','directions','parking','park','car'],
+      answer:'We\'re at 18 Oborishte St, Sofia, five minutes\' walk from Vasil Levski Stadium metro. There\'s blue-zone street parking right outside.' },
+    { id:'book', keys:['book','appointment','reserve','schedule','visit','slot','available','availability'],
+      answer:'Happy to help. Pick a treatment and a day in the booking form, and we\'ll call you back within one working day to confirm a time.',
+      action:{label:'Open booking form', book:true} },
+    { id:'emergency', keys:['pain','hurt','emergency','urgent','broken','swollen','swelling','ache','toothache','bleeding','knocked'],
+      answer:'Sorry to hear that. We keep same-day emergency slots every weekday (€45). Call <strong>+359 2 000 0000</strong> and we\'ll fit you in. If you have heavy swelling or trouble breathing, go to the nearest emergency room.',
+      action:{label:'Book an emergency visit', book:'Emergency visit'} },
+    { id:'whitening', keys:['whiten','white','bleach','yellow','stain'],
+      answer:'In-clinic whitening takes about 90 minutes and costs €220. We do a quick check-up first to make sure your teeth and gums are ready for it.',
+      action:{label:'Book whitening', book:'In-clinic whitening'} },
+    { id:'kids', keys:['kid','child','children','son','daughter','baby','toddler','family'],
+      answer:'Yes, we see kids from age 3. A kids\' check-up is €25 and takes about 20 minutes. Dr. Petrova is great with nervous little ones.',
+      action:{label:'Book a kids\' check-up', book:"Kids' check-up"} },
+    { id:'nervous', keys:['nervous','scared','afraid','anxious','fear','anxiety','phobia'],
+      answer:'You\'re not alone. Mention it when you book and we\'ll give you a longer slot, explain every step before we do it, and stop whenever you raise a hand.' },
+    { id:'insurance', keys:['insurance','insured','nhif','нзок','cover','coverage','refund'],
+      answer:'We accept most private dental insurance. Bring your card and we\'ll check what\'s covered before any treatment starts.' },
+    { id:'payment', keys:['card','cash','payment','installment','instalment','monthly','split','finance'],
+      answer:'You can pay by card or cash. Treatments over €300 can be split into monthly payments at no extra cost.' },
+    { id:'language', keys:['english','german','deutsch','bulgarian','language','speak'],
+      answer:'Our team speaks Bulgarian, English and German, so you can explain everything in the language you\'re most comfortable with.' },
+    { id:'cleaning', keys:['clean','cleaning','hygiene','plaque','tartar','polish'],
+      answer:'A cleaning and polish takes about 45 minutes and costs €55. Most people come twice a year.',
+      action:{label:'Book a cleaning', book:'Cleaning & polish'} },
+    { id:'rootcanal', keys:['root canal','root','nerve','endo'],
+      answer:'Root canals start from €180 and usually take 1–2 visits. Dr. Georgiev specialises in them, and it\'s done under local anaesthetic, so it feels much like a filling.',
+      action:{label:'Book a check-up first', book:'Check-up & X-ray'} },
+    { id:'hello', keys:['hello','hi','hey','good morning','good evening','здравей','hallo'],
+      answer:'Hi! I can answer questions about prices, opening hours, getting here, or help you book. What would you like to know?' },
+    { id:'thanks', keys:['thank','thanks','great','perfect','awesome','merci','благодаря'],
+      answer:'You\'re welcome! Anything else I can help with?' },
+  ];
+
+  const FALLBACK = {
+    answer:'I don\'t have an answer for that yet. Call us on <strong>+359 2 000 0000</strong>, or leave a note in the booking form and a person will get back to you.',
+    action:{label:'Open booking form', book:true}
+  };
+
+  const CHIPS = ['Prices','Opening hours','Where are you?','Book a visit','I have a toothache'];
+
+  function match(text){
+    const t = ' ' + text.toLowerCase() + ' ';
+    let best = null, score = 0;
+    for (const intent of INTENTS){
+      let s = 0;
+      for (const k of intent.keys){
+        const hit = k.length <= 3
+          ? new RegExp('(^|[^a-z])' + k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '([^a-z]|$)').test(t)
+          : t.includes(k);
+        if (hit) s += k.length + (intent.id === 'book' ? 1 : 0);
+      }
+      if (s > score){ score = s; best = intent; }
+    }
+    return best || FALLBACK;
+  }
+
+  function scrollDown(){ log.scrollTop = log.scrollHeight; }
+
+  function addUser(text){
+    const m = document.createElement('div');
+    m.className = 'msg user';
+    m.textContent = text;
+    log.appendChild(m); scrollDown();
+  }
+
+  function addBot(reply){
+    const m = document.createElement('div');
+    m.className = 'msg bot';
+    m.innerHTML = reply.answer;
+    if (reply.action){
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'msg-action'; b.textContent = reply.action.label;
+      b.addEventListener('click', () => {
+        if (reply.action.go) document.querySelector(reply.action.go).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+        else openBooking(typeof reply.action.book === 'string' ? reply.action.book : '');
+      });
+      m.appendChild(b);
+    }
+    log.appendChild(m); scrollDown();
+  }
+
+  function botSay(reply, delay){
+    if (reduce || !delay){ addBot(reply); return; }
+    const t = document.createElement('div');
+    t.className = 'msg bot typing';
+    t.setAttribute('aria-label','Mila is typing');
+    t.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(t); scrollDown();
+    setTimeout(() => { t.remove(); addBot(reply); }, delay);
+  }
+
+  function ask(text){
+    text = text.trim();
+    if (!text) return;
+    addUser(text);
+    botSay(match(text), 650);
+  }
+
+  CHIPS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = c;
+    b.addEventListener('click', () => ask(c));
+    chipsEl.appendChild(b);
+  });
+
+  askForm.addEventListener('submit', e => { e.preventDefault(); ask(q.value); q.value = ''; });
+
+  botSay({answer:'Hi, I\'m Mila 👋 I can tell you about prices, opening hours and how to find us, or help you book a visit.'}, 900);
+})();
+</script>
+</body>
+</html>
