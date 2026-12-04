@@ -2,9 +2,7 @@
 
 Concept website for **Molar & Mint**, a fictional dental clinic in Sofia. It shows how a small clinic can answer patient questions instantly and take appointment requests without extra staff.
 
-**[View the live demo →](LIVE_LINK)**
-
-![Molar & Mint website with the chat assistant open](screenshot.png)
+**[View the live demo →]()**
 
 ## Features
 
