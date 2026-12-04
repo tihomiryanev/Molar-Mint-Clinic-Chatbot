@@ -344,6 +344,15 @@
 
 <script>
 (() => {
+  function validPhone(s){
+    var p = String(s).replace(/[\s().\/-]/g, '');
+    if (!/^\+?\d+$/.test(p)) return false;
+    if (p.indexOf('+359') === 0) return /^\+359\d{8,9}$/.test(p);   // Bulgaria, international
+    if (p.indexOf('00359') === 0) return /^00359\d{8,9}$/.test(p);
+    if (p.charAt(0) === '0') return /^0\d{8,9}$/.test(p);              // Bulgaria, local (0888 123 456, 02 123 4567)
+    if (p.charAt(0) === '+') return /^\+[1-9]\d{7,13}$/.test(p);       // other countries
+    return false;
+  }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Opening hours ---------- */
@@ -388,7 +397,7 @@
     const v = id => document.getElementById(id).value.trim();
     let ok = true;
     ok = setErr('name', v('name').length < 2 ? 'Enter your name.' : '') && ok;
-    ok = setErr('phone', !/^\+?[\d\s()-]{7,}$/.test(v('phone')) ? 'Enter a phone number we can call.' : '') && ok;
+    ok = setErr('phone', !validPhone(v('phone')) ? 'Enter a valid phone number, e.g. +359 88 123 4567.' : '') && ok;
     ok = setErr('treatment', !v('treatment') ? 'Choose a treatment, or "Not sure yet".' : '') && ok;
     let dayMsg = '';
     if (!v('day')) dayMsg = 'Pick a day.';
